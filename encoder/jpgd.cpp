@@ -2460,7 +2460,11 @@ namespace jpgd {
 				num_blocks = m_comp_h_samp[component_id] * m_comp_v_samp[component_id];
 
 				while (num_blocks--)
+				{
+					if (m_blocks_per_mcu >= JPGD_MAX_BLOCKS_PER_MCU)
+						return false;
 					m_mcu_org[m_blocks_per_mcu++] = component_id;
+				}
 			}
 		}
 
